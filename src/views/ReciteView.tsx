@@ -451,7 +451,7 @@ function ConstructionChart({ years }: { years: { year: string; value: number; gr
   const plotW = w - padL - padR;
   const plotH = h - padT - padB;
   const maxVal = 100000;
-  const maxGrowth = 8;
+  const maxGrowth = 12;
 
   const step = plotW / years.length;
   const linePts = years.map((y, i) => {
@@ -482,7 +482,7 @@ function ConstructionChart({ years }: { years: { year: string; value: number; gr
           );
         })}
 
-        {[0, 2, 4, 6, 8].map((g) => {
+        {[0, 3, 6, 9, 12].map((g) => {
           const y = padT + plotH * (1 - g / maxGrowth);
           return (
             <text key={g} x={w - padR + 6} y={y + 3} fontSize="10" textAnchor="start" fill="var(--color-ink-3)">
@@ -492,13 +492,13 @@ function ConstructionChart({ years }: { years: { year: string; value: number; gr
         })}
 
         {linePts.map((p) => {
-          const barW = 34;
+          const barW = 36;
           const barH = (p.value / maxVal) * plotH;
           const bx = p.cx - barW / 2;
           const by = padT + plotH - barH;
           return (
             <g key={p.year}>
-              <rect x={bx} y={by} width={barW} height={barH} rx="5" fill="var(--color-accent)" opacity="0.82" />
+              <rect x={bx} y={by} width={barW} height={barH} rx="5" fill="var(--color-accent)" opacity="0.86" />
               <text x={p.cx} y={by - 5} fontSize="10" textAnchor="middle" fill="var(--color-ink)" fontWeight="600">
                 {p.value}
               </text>
@@ -513,7 +513,8 @@ function ConstructionChart({ years }: { years: { year: string; value: number; gr
         {linePts.map((p) => (
           <g key={`g-${p.year}`}>
             <circle cx={p.cx} cy={p.cy} r="4.5" fill="var(--color-surface)" stroke="var(--color-warning)" strokeWidth="2.5" />
-            <text x={p.cx} y={p.cy - 9} fontSize="10" textAnchor="middle" fill="var(--color-warning)" fontWeight="700">
+            <rect x={p.cx - 16} y={p.cy + 7} width="32" height="14" rx="4" fill="var(--color-surface)" opacity="0.92" />
+            <text x={p.cx} y={p.cy + 17} fontSize="9.5" textAnchor="middle" fill="var(--color-warning)" fontWeight="700">
               {p.growth}%
             </text>
           </g>
